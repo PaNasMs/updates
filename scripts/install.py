@@ -25,9 +25,12 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-def run(*args, capture=False):
-    return subprocess.run(args, check=True, text=True, stdout=subprocess.PIPE if capture else None,
-                          env={**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'LC_ALL': 'C', 'PANASMS_INSTALLER': '1'}).stdout
+def run(*args, capture=False, stderr=None):
+    result = subprocess.run(args, check=True, text=True, stderr=stderr, stdout=subprocess.PIPE if capture else None,
+                          env={**os.environ, 'DEBIAN_FRONTEND': 'noninteractive', 'LC_ALL': 'C', 'PANASMS_INSTALLER': '1'})
+    if result.stderr:
+        sys.stderr.write(result.stderr)
+    return result.stdout
 
 
 def fetch(url, limit):
@@ -117,6 +120,23 @@ def wait_ready(opener, url, timeout=60):
             time.sleep(1)
 
 
+def run_maintenance(*args):
+    # Timers enabled by postinst can briefly hold the lock before setup starts.
+    busy = 'Active requests or tasks prevent maintenance; wait and retry'
+    for attempt in range(31):
+        try:
+            run(*args, stderr=subprocess.PIPE)
+            return
+        except subprocess.CalledProcessError as error:
+            if error.returncode != 1 or (error.stderr or '').strip() != busy or attempt == 30:
+                if error.stderr:
+                    sys.stderr.write(error.stderr)
+                raise
+            if attempt == 0:
+                print('Waiting for system maintenance to finish...', flush=True)
+            time.sleep(1)
+
+
 def install_verification_tools():
     run('apt-get', 'update')
     run('apt-get', 'install', '--yes', '--no-remove', 'ca-certificates', 'gnupg', 'gpgv')
@@ -180,10 +200,10 @@ def main():
         run('apt-get', 'install', '--yes', '--no-remove', '--no-install-recommends', *paths)
         if cooling:
             run('systemctl', 'is-active', '--quiet', 'panasms-cooling')
-    run('panasms-configure', '--port', str(args.port))
+    run_maintenance('panasms-configure', '--port', str(args.port))
     # Explicit testing selection must also apply to subsequent update checks.
     Path('/etc/panasms/updates.json').write_text(json.dumps({'channel':args.channel,'mode':'notify','hour':3})+'\n')
-    if args.https:run('panasms-tls', 'enable')
+    if args.https:run_maintenance('panasms-tls', 'enable')
     run('systemctl', 'is-active', '--quiet', 'panasms-core', 'panasms-agent')
     import ssl
     handlers=[urllib.request.ProxyHandler({})]

@@ -33,6 +33,22 @@ class Installer(unittest.TestCase):
         self.assertEqual(install[:2], ('apt-get', 'install'))
         self.assertTrue({'--no-remove', 'ca-certificates', 'gnupg', 'gpgv'} <= set(install))
 
+    def test_maintenance_retries_only_lock_contention(self):
+        import subprocess
+        from unittest.mock import patch
+        busy = subprocess.CalledProcessError(1, 'panasms-configure',
+            stderr='Active requests or tasks prevent maintenance; wait and retry\n')
+        with patch.object(i, 'run', side_effect=[busy, None]) as run, patch.object(i.time, 'sleep') as sleep:
+            i.run_maintenance('panasms-configure', '--port', '80')
+            self.assertEqual(run.call_count, 2)
+            self.assertEqual(run.call_args_list[0], run.call_args_list[1])
+            sleep.assert_called_once_with(1)
+        for error, count in [(busy, 31), (subprocess.CalledProcessError(1, 'panasms-configure', stderr='invalid port'), 1)]:
+            with patch.object(i, 'run', side_effect=error) as run, patch.object(i.time, 'sleep'), patch.object(i.sys, 'stderr'):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    i.run_maintenance('panasms-configure')
+                self.assertEqual(run.call_count, count)
+
     def test_published_shell_runs_help_without_root_or_side_effects(self):
         import subprocess
         publisher_spec=importlib.util.spec_from_file_location('publisher',Path(__file__).parents[1]/'scripts/publish.py')
