@@ -25,6 +25,14 @@ class Installer(unittest.TestCase):
             data=self.catalog();data['releases'][0]['packages']['arm64'][0][key]=value
             with self.subTest(key=key),self.assertRaises(RuntimeError):i.select_release(data,'stable','arm64')
 
+    def test_bootstrap_installs_signature_verifier_on_minimal_debian(self):
+        from unittest.mock import patch
+        with patch.object(i, 'run') as run:
+            i.install_verification_tools()
+        install = run.call_args.args
+        self.assertEqual(install[:2], ('apt-get', 'install'))
+        self.assertTrue({'--no-remove', 'ca-certificates', 'gnupg', 'gpgv'} <= set(install))
+
     def test_published_shell_runs_help_without_root_or_side_effects(self):
         import subprocess
         publisher_spec=importlib.util.spec_from_file_location('publisher',Path(__file__).parents[1]/'scripts/publish.py')

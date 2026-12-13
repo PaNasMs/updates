@@ -117,6 +117,11 @@ def wait_ready(opener, url, timeout=60):
             time.sleep(1)
 
 
+def install_verification_tools():
+    run('apt-get', 'update')
+    run('apt-get', 'install', '--yes', '--no-remove', 'ca-certificates', 'gnupg', 'gpgv')
+
+
 def main():
     parser = argparse.ArgumentParser(description='Install PaNasMs and its dependencies on a fresh NAS')
     parser.add_argument('--channel', choices=['stable', 'testing'], default='stable')
@@ -142,8 +147,7 @@ def main():
     require(any(admins), 'Create a regular Linux user in the sudo group before installation')
     require(port_free(args.port), f'Port {args.port} is used by another service. Stop it or choose another port with --port.')
     print(f'Installing PaNasMs ({args.channel}, {arch}), web port {args.port}. Existing disks will not be formatted.', flush=True)
-    run('apt-get', 'update')
-    run('apt-get', 'install', '--yes', '--no-remove', 'ca-certificates', 'gnupg')
+    install_verification_tools()
     with tempfile.TemporaryDirectory(prefix='panasms-install-') as folder:
         root = Path(folder)
         (root/'gnupg').mkdir(mode=0o700)
