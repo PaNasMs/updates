@@ -1,6 +1,80 @@
 {
   "testing": [
     {
+      "version": "0.2.40~dev.20261214130705.49293253547.1",
+      "channel": "testing",
+      "createdAt": "2026-12-14T13:07:05Z",
+      "run": "https://github.com/PaNasMs/panasms/actions/runs/49293253547",
+      "sources": {
+        "backend": {
+          "repository": "PaNasMs/backend",
+          "commit": "b73b3534188a437e4ec43f63369c60e87d785331",
+          "requestedRef": "main",
+          "committedAt": "2026-12-14T13:06:34Z"
+        },
+        "frontend": {
+          "repository": "PaNasMs/frontend",
+          "commit": "ed3fccc1e4d9025c21ea1b28d854c2525dcdabb1",
+          "requestedRef": "main",
+          "committedAt": "2026-12-14T10:57:25Z"
+        },
+        "files": {
+          "repository": "PaNasMs/module-files",
+          "commit": "b3b668533b4d5c048c6e9d37f599aa8b689395c9",
+          "requestedRef": "main",
+          "committedAt": "2026-12-13T13:46:32Z",
+          "role": "test-dependency"
+        },
+        "terminal": {
+          "repository": "PaNasMs/module-terminal",
+          "commit": "28c81172fd1a143635d5df4de739f19b8e4896b1",
+          "requestedRef": "main",
+          "committedAt": "2026-12-13T17:21:12Z",
+          "role": "test-dependency"
+        },
+        "build": {
+          "repository": "PaNasMs/panasms",
+          "commit": "93c954ad39eadd41702bdbf61ed565ce4acafb29"
+        }
+      },
+      "tag": "testing-49293253547-1",
+      "packages": {
+        "arm64": [
+          {
+            "file": "panasms-cooling_0.2.40.dev.20261214130705.49293253547.1_arm64.deb",
+            "sha256": "fc946e77a3803618d56786990c5c845698e8fd9ebf296383b810bd8cc73665fe",
+            "name": "panasms-cooling",
+            "architecture": "arm64",
+            "version": "0.2.40~dev.20261214130705.49293253547.1",
+            "size": 2634152,
+            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49293253547-1/panasms-cooling_0.2.40.dev.20261214130705.49293253547.1_arm64.deb"
+          },
+          {
+            "file": "panasms-prototype_0.2.40.dev.20261214130705.49293253547.1_arm64.deb",
+            "sha256": "85aebcd73232d839d0857d55accc3e8e06454135ecd86cdac84e7c685acc1c89",
+            "name": "panasms-prototype",
+            "architecture": "arm64",
+            "version": "0.2.40~dev.20261214130705.49293253547.1",
+            "size": 55036268,
+            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49293253547-1/panasms-prototype_0.2.40.dev.20261214130705.49293253547.1_arm64.deb"
+          }
+        ],
+        "amd64": [
+          {
+            "file": "panasms-prototype_0.2.40.dev.20261214130705.49293253547.1_amd64.deb",
+            "sha256": "d672f27b09084fafce2992515b4c7af0d80c9c1b45dfa750f593bd18bd8115f1",
+            "name": "panasms-prototype",
+            "architecture": "amd64",
+            "version": "0.2.40~dev.20261214130705.49293253547.1",
+            "size": 62093400,
+            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49293253547-1/panasms-prototype_0.2.40.dev.20261214130705.49293253547.1_amd64.deb"
+          }
+        ]
+      },
+      "rollbackCompatible": true,
+      "requiresReboot": false
+    },
+    {
       "version": "0.2.40~dev.20261214105728.49270360975.1",
       "channel": "testing",
       "createdAt": "2026-12-14T10:57:28Z",
@@ -68,80 +142,6 @@
             "version": "0.2.40~dev.20261214105728.49270360975.1",
             "size": 62006242,
             "url": "https://github.com/PaNasMs/updates/releases/download/testing-49270360975-1/panasms-prototype_0.2.40.dev.20261214105728.49270360975.1_amd64.deb"
-          }
-        ]
-      },
-      "rollbackCompatible": true,
-      "requiresReboot": false
-    },
-    {
-      "version": "0.2.39~dev.20261213220250.49169857856.1",
-      "channel": "testing",
-      "createdAt": "2026-12-13T22:02:50Z",
-      "run": "https://github.com/PaNasMs/panasms/actions/runs/49169857856",
-      "sources": {
-        "backend": {
-          "repository": "PaNasMs/backend",
-          "commit": "0663f43d38895195350db4a076d68d37b3907ea7",
-          "requestedRef": "main",
-          "committedAt": "2026-12-13T21:22:01Z"
-        },
-        "frontend": {
-          "repository": "PaNasMs/frontend",
-          "commit": "92e4e2d9b45d3b217d8400c29d413602be516950",
-          "requestedRef": "main",
-          "committedAt": "2026-12-13T21:36:46Z"
-        },
-        "files": {
-          "repository": "PaNasMs/module-files",
-          "commit": "b3b668533b4d5c048c6e9d37f599aa8b689395c9",
-          "requestedRef": "main",
-          "committedAt": "2026-12-13T13:46:32Z",
-          "role": "test-dependency"
-        },
-        "terminal": {
-          "repository": "PaNasMs/module-terminal",
-          "commit": "28c81172fd1a143635d5df4de739f19b8e4896b1",
-          "requestedRef": "main",
-          "committedAt": "2026-12-13T17:21:12Z",
-          "role": "test-dependency"
-        },
-        "build": {
-          "repository": "PaNasMs/panasms",
-          "commit": "117ae1381f488b40469d226303a458a7608414f5"
-        }
-      },
-      "tag": "testing-49169857856-1",
-      "packages": {
-        "arm64": [
-          {
-            "file": "panasms-cooling_0.2.39.dev.20261213220250.49169857856.1_arm64.deb",
-            "sha256": "f7ea38ad7852a2b87dec3eeff20ce16c7551c86a3021d652c94dd97e3c793e39",
-            "name": "panasms-cooling",
-            "architecture": "arm64",
-            "version": "0.2.39~dev.20261213220250.49169857856.1",
-            "size": 2633972,
-            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49169857856-1/panasms-cooling_0.2.39.dev.20261213220250.49169857856.1_arm64.deb"
-          },
-          {
-            "file": "panasms-prototype_0.2.39.dev.20261213220250.49169857856.1_arm64.deb",
-            "sha256": "91ad220e2189bb62017062b353597c2451f4f20a329c009ca86ec3e84dcc40f9",
-            "name": "panasms-prototype",
-            "architecture": "arm64",
-            "version": "0.2.39~dev.20261213220250.49169857856.1",
-            "size": 54940352,
-            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49169857856-1/panasms-prototype_0.2.39.dev.20261213220250.49169857856.1_arm64.deb"
-          }
-        ],
-        "amd64": [
-          {
-            "file": "panasms-prototype_0.2.39.dev.20261213220250.49169857856.1_amd64.deb",
-            "sha256": "721037449305527c278dd18b004427e7e5f33e1d838aa161fd19efea555dfc6c",
-            "name": "panasms-prototype",
-            "architecture": "amd64",
-            "version": "0.2.39~dev.20261213220250.49169857856.1",
-            "size": 62005338,
-            "url": "https://github.com/PaNasMs/updates/releases/download/testing-49169857856-1/panasms-prototype_0.2.39.dev.20261213220250.49169857856.1_amd64.deb"
           }
         ]
       },
